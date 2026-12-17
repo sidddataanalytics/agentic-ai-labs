@@ -1,0 +1,47 @@
+name: tool-server-lab
+
+on:
+  push:
+    paths:
+      - "tool-server-lab/**"
+  pull_request:
+    paths:
+      - "tool-server-lab/**"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: tool-server-lab
+
+jobs:
+  working-code:
+    name: working code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests that must pass
+        run: pytest tests/test_docs.py -v
+
+  learner-progress:
+    name: learner progress
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Stub tests fail until the learner implements them; do not block on this job.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run all tests
+        run: pytest -v

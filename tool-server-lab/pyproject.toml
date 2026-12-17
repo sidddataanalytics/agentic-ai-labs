@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-lab"
+version = "0.1.0"
+description = "Learning project: how an AI application discovers and calls tools through a standard message format (plain Python dictionaries, no SDK, no network)."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# "src layout": the code lives in src/tool_lab. This line lets pytest import
+# tool_lab without installing the package first.
+pythonpath = ["src"]
+testpaths = ["tests"]
