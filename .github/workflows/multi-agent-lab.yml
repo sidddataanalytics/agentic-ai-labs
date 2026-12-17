@@ -1,0 +1,48 @@
+name: multi-agent-lab
+
+on:
+  push:
+    paths:
+      - "multi-agent-lab/**"
+  pull_request:
+    paths:
+      - "multi-agent-lab/**"
+
+permissions:
+  contents: read
+
+jobs:
+  working-code:
+    name: working code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multi-agent-lab
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run docs tests (must pass)
+        run: pytest tests/test_docs.py -v
+
+  learner-progress:
+    name: learner progress
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: multi-agent-lab
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run all tests (stubs are expected to fail until implemented)
+        run: pytest -v
